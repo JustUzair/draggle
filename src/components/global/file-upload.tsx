@@ -1,0 +1,63 @@
+import React from "react";
+import Image from "next/image";
+import { FileIcon, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { UploadDropzone } from "@/lib/uploadthing";
+type Props = {
+  apiEndpoint: "agencyLogo" | "avatar" | "subaccountLogo";
+  onChange: (url?: string) => void;
+  value?: string;
+};
+
+const FileUpload = ({ apiEndpoint, onChange, value }: Props) => {
+  const type = value?.split(".").pop();
+  if (value) {
+    return (
+      <div className="flex flex-col justify-center items-center">
+        {type !== "pdf" ? (
+          <div className="relative w-40 h-40">
+            <Image
+              src={value}
+              alt="uploaded image"
+              height={100}
+              width={100}
+              className="object-contain"
+              fill
+            />
+          </div>
+        ) : (
+          <div className="relative flex items-center p-2 mt-2 rounded-md bg-background/10">
+            <FileIcon className="h-4 w-4" />
+            <a
+              href={value}
+              target="_blank"
+              rel="noopener_noreferrer"
+              className="ml-2 text-sm text-indigo-500 dark:text-indigo-400 hover:underline transition-all duration-100"
+            >
+              View PDF
+            </a>
+          </div>
+        )}
+        <Button onClick={() => onChange("")} variant={"ghost"} type="button">
+          <X className="h-4 w-4" />
+          Remove Logo
+        </Button>
+      </div>
+    );
+  }
+  return (
+    <div className="w-full bg-muted/30">
+      <UploadDropzone
+        endpoint={apiEndpoint}
+        onClientUploadComplete={(res) => {
+          onChange(res?.[0].url);
+        }}
+        onUploadError={(err: Error) => {
+          console.log(err);
+        }}
+      ></UploadDropzone>
+    </div>
+  );
+};
+
+export default FileUpload;

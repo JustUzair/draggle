@@ -1,16 +1,19 @@
+"use client";
 import { User } from "@clerk/nextjs/server";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { UserButton } from "@clerk/nextjs";
+import { UserButton, currentUser, useUser } from "@clerk/nextjs";
 import { ModeToggle } from "@/components/mode-toggle";
 type Props = {
   user?: null | User;
 };
 
 const Navigation = (props: Props) => {
+  const { isSignedIn, user } = useUser();
+
   return (
-    <div className="p-4 flex items-center justify-between relative">
+    <div className="sticky top-0 left-0 right-0 p-4 flex items-center justify-between z-[1000]">
       <aside className="flex items-center gap-2">
         <Image src="/draggle-logo.png" alt="" width={50} height={50} />
         <span className="text-xl font-bold">Draggle.</span>
@@ -26,9 +29,9 @@ const Navigation = (props: Props) => {
       <aside className="flex items-center gap-2">
         <Link
           href="/agency"
-          className="bg-primary transition duration-250 font-semibold text-white text-xl px-5 py-2 rounded-md"
+          className="bg-primary transition duration-250 font-semibold text-white text-md px-5 py-2 rounded-md"
         >
-          Login
+          {isSignedIn ? "Enter App" : "Login"}
         </Link>
         <UserButton />
         <ModeToggle />
