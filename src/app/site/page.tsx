@@ -277,7 +277,7 @@ const Lid = ({
   );
 };
 
-export const Trackpad = () => {
+const Trackpad = () => {
   return (
     <div
       className="w-[40%] mx-auto h-32  rounded-xl my-1"
@@ -288,7 +288,7 @@ export const Trackpad = () => {
   );
 };
 
-export const Keypad = () => {
+const Keypad = () => {
   return (
     <div className="h-full rounded-md bg-[#050505] mx-1 p-1">
       {/* First Row */}
@@ -649,7 +649,7 @@ export const Keypad = () => {
     </div>
   );
 };
-export const KBtn = ({
+const KBtn = ({
   className,
   children,
   childrenClassName,
@@ -691,7 +691,7 @@ export const KBtn = ({
   );
 };
 
-export const Row = ({ children }: { children: React.ReactNode }) => {
+const Row = ({ children }: { children: React.ReactNode }) => {
   return (
     <div className="flex gap-[2px] mb-[2px] w-full flex-shrink-0">
       {children}
@@ -699,7 +699,7 @@ export const Row = ({ children }: { children: React.ReactNode }) => {
   );
 };
 
-export const SpeakerGrid = () => {
+const SpeakerGrid = () => {
   return (
     <div
       className="flex px-[0.5px] gap-[2px] mt-2 h-40"
@@ -712,7 +712,7 @@ export const SpeakerGrid = () => {
   );
 };
 
-export const OptionKey = ({ className }: { className: string }) => {
+const OptionKey = ({ className }: { className: string }) => {
   return (
     <svg
       fill="none"
