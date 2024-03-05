@@ -22,7 +22,7 @@ const FileUpload = ({ apiEndpoint, onChange, value }: Props) => {
               height={100}
               width={100}
               className="object-contain"
-              fill
+              // fill
             />
           </div>
         ) : (
