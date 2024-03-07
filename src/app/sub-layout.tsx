@@ -2,6 +2,8 @@
 import React from "react";
 import { ThemeProvider } from "@/providers/theme-provider";
 import { DM_Sans } from "next/font/google";
+import ModalProvider from "@/providers/modal-provider";
+import { Toaster } from "@/components/ui/toaster";
 const font = DM_Sans({ subsets: ["latin"] });
 const SubLayout = ({ children }: { children: React.ReactNode }) => {
   return (
@@ -13,7 +15,10 @@ const SubLayout = ({ children }: { children: React.ReactNode }) => {
           enableSystem
           disableTransitionOnChange
         >
-          {children}
+          <ModalProvider>
+            {children}
+            <Toaster />
+          </ModalProvider>
         </ThemeProvider>
       </body>
     </html>

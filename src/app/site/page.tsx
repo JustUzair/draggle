@@ -47,7 +47,7 @@ export default function Home() {
       </p>
       {/* Chnage THIS */}
       <MacbookScroll
-        src="/assets/preview.png"
+        src="/draggle-hero.jpeg"
         title={
           <p className="text-muted-foreground lg:text-md md:text-md text-4xl font-extralight tracking-wide  lg:mt-4 md:mt-0 mt-[-200px]">
             Empowering Creativity, One Click at a Time. Run your agency, All in
@@ -269,6 +269,7 @@ const Lid = ({
         <Image
           src={src as string}
           alt="aceternity logo"
+          quality={80}
           fill
           className="object-cover object-left-top absolute rounded-lg inset-0 h-full w-full"
         />

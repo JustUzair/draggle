@@ -32,6 +32,7 @@ const AgencyPage = async ({
         return redirect(
           `/agency/${stateAgencyId}/${statePath}?code=${searchParams.code}`
         );
+        // example of this case :  when new agency is created / registered
       } else return redirect(`/agency/${agencyId}/`);
     } else {
       return <div>Not Authorized</div>;
@@ -39,6 +40,7 @@ const AgencyPage = async ({
   }
 
   const authUser = await currentUser();
+  // If no valud agency detected, render a signup form
   return (
     <div className="flex justify-center items-center mt-4">
       <div className="max-w-[850px] border-[1px] p-4 rounded-xl">

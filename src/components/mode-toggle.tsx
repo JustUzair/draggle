@@ -18,14 +18,14 @@ export function ModeToggle({ className }: { className?: string }) {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
+      <DropdownMenuTrigger asChild className="z-[99999]">
         <Button variant="outline" size="icon" className={cn(className)}>
           <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-transform duration-150 dark:rotate-90 dark:scale-0 transit" />
           <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-transform duration-150 dark:rotate-0 dark:scale-100 transit" />
           <span className="sr-only ">Toggle theme</span>
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent className="dark:bg-zinc-900" align="end">
+      <DropdownMenuContent className="z-[99999]" align="end">
         <DropdownMenuItem onClick={() => setTheme("light")}>
           Light
         </DropdownMenuItem>
