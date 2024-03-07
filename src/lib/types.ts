@@ -1,5 +1,6 @@
 import { Role, Notification, Prisma } from "@prisma/client";
 import { getUserAuthDetails, getUserPermissions } from "./queries";
+import { db } from "./db";
 
 export type NotificationWithUser =
   | ({
@@ -22,3 +23,19 @@ export type UserPermissionsAndSubAccounts = Prisma.PromiseReturnType<
 
 export type AuthUserWithAgencySigebarOptionsSubAccounts =
   Prisma.PromiseReturnType<typeof getUserAuthDetails>;
+
+const __getUsersWithAgencySubAccountPermissionsSidebarOptions = async (
+  agencyId: string
+) => {
+  return await db.user.findFirst({
+    where: { Agency: { id: agencyId } },
+    include: {
+      Agency: { include: { SubAccount: true } },
+      Permissions: { include: { SubAccount: true } },
+    },
+  });
+};
+export type UsersWithAgencySubAccountPermissionsSidebarOptions =
+  Prisma.PromiseReturnType<
+    typeof __getUsersWithAgencySubAccountPermissionsSidebarOptions
+  >;

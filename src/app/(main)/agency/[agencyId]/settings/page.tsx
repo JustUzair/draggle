@@ -23,8 +23,6 @@ const AgencySettingsPage = async ({ params }: AgencySettingsPageParams) => {
     },
     include: {
       SubAccount: true,
-      users: true,
-      Subscription: true,
     },
   });
 

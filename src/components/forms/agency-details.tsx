@@ -123,29 +123,53 @@ const AgencyDetails = ({ data }: Props) => {
       }
       // WIP : add custId
       newUserData = await initUser({ role: "AGENCY_OWNER" });
-      if (!data?.id) {
-        await upsertAgency({
-          id: data?.id ? data.id : v4(),
-          address: values.address,
-          agencyLogo: values.agencyLogo,
-          city: values.city,
-          companyPhone: values.companyPhone,
-          country: values.country,
-          name: values.name,
-          state: values.state,
-          whiteLabel: values.whiteLabel,
-          zipCode: values.zipCode,
-          createdAt: new Date(),
-          updatedAt: new Date(),
-          companyEmail: values.companyEmail,
-          connectAccountId: "",
-          goal: 5,
-        });
-        toast({
-          title: "Created Agency",
-          description:
-            "Your agency has been setup successsfully. We look forward to having you onboard.",
-        });
+      // if (!data?.id) {
+      //   await upsertAgency({
+      //     id: data?.id ? data.id : v4(),
+      //     address: values.address,
+      //     agencyLogo: values.agencyLogo,
+      //     city: values.city,
+      //     companyPhone: values.companyPhone,
+      //     country: values.country,
+      //     name: values.name,
+      //     state: values.state,
+      //     whiteLabel: values.whiteLabel,
+      //     zipCode: values.zipCode,
+      //     createdAt: new Date(),
+      //     updatedAt: new Date(),
+      //     companyEmail: values.companyEmail,
+      //     connectAccountId: "",
+      //     goal: 5,
+      //   });
+      //   toast({
+      //     title: "Created Agency",
+      //     description:
+      //       "Your agency has been setup successsfully. We look forward to having you onboard.",
+      //   });
+      //   return router.refresh();
+      // }
+      const response = await upsertAgency({
+        id: data?.id ? data.id : v4(),
+        address: values.address,
+        agencyLogo: values.agencyLogo,
+        city: values.city,
+        companyPhone: values.companyPhone,
+        country: values.country,
+        name: values.name,
+        state: values.state,
+        whiteLabel: values.whiteLabel,
+        zipCode: values.zipCode,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+        companyEmail: values.companyEmail,
+        connectAccountId: "",
+        goal: 5,
+      });
+      toast({
+        title: "Created Agency",
+      });
+      if (data?.id) return router.refresh();
+      if (response) {
         return router.refresh();
       }
     } catch (error) {

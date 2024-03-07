@@ -53,7 +53,7 @@ import {
 import { Switch } from "@/components/ui/switch";
 
 type UserDetailsPageProps = {
-  id: string;
+  id: string | null;
   type: "agency" | "subaccount";
   userData?: Partial<User>;
   subAccounts?: SubAccount[];
@@ -209,7 +209,7 @@ const UserDetailsPage = ({
       } else {
         toast({
           variant: "destructive",
-          title: "Oppse!",
+          title: "Oops!!",
           description: "Could not update user information",
         });
       }
@@ -345,8 +345,10 @@ const UserDetailsPage = ({
                 <FormLabel> User Permissions</FormLabel>
                 <FormDescription className="mb-4">
                   You can give Sub Account access to team member by turning on
-                  access control for each Sub Account.{" "}
-                  {"(NOTE : This is only visible toagency owners)"}
+                  access control for each Sub Account. <br />
+                  <span className="capitalize font-bold text-accent-foreground">
+                    {"(NOTE : This is only visible to agency owners)"}
+                  </span>
                 </FormDescription>
                 <div className="flex flex-col gap-4">
                   {subAccounts?.map((subAccount) => {
