@@ -1,5 +1,5 @@
 import { Role, Notification, Prisma } from "@prisma/client";
-import { getUserPermissions } from "./queries";
+import { getUserAuthDetails, getUserPermissions } from "./queries";
 
 export type NotificationWithUser =
   | ({
@@ -19,3 +19,6 @@ export type NotificationWithUser =
 export type UserPermissionsAndSubAccounts = Prisma.PromiseReturnType<
   typeof getUserPermissions
 >;
+
+export type AuthUserWithAgencySigebarOptionsSubAccounts =
+  Prisma.PromiseReturnType<typeof getUserAuthDetails>;

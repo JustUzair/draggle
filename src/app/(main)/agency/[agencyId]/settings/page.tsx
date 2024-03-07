@@ -1,3 +1,5 @@
+import AgencyDetails from "@/components/forms/agency-details";
+import UserDetails from "@/components/forms/user-details";
 import { db } from "@/lib/db";
 import { currentUser } from "@clerk/nextjs";
 import React from "react";
@@ -31,7 +33,7 @@ const AgencySettingsPage = async ({ params }: AgencySettingsPageParams) => {
   const subAccounts = agencyDetails.SubAccount;
 
   return (
-    <div className="flex lg:flex-row flex-col gap-4">
+    <div className="flex flex-col gap-4">
       <AgencyDetails data={agencyDetails} />
       <UserDetails
         type="agency"

@@ -333,7 +333,7 @@ const MenuOptions = ({
                           <Palette className="h-5 w-5 ml-2" />
                         </Button>
                       </DialogTrigger>
-                      <DialogContent className="z-[99999] lg:max-w-[25%] md:max-w-[25%] sm:max-w-[90%]">
+                      <DialogContent className="z-[99999] lg:max-w-[30%] md:max-w-[45%] sm:max-w-[90%]">
                         <DialogHeader className="border-b pb-3">
                           <h2 className="text-lg font-medium">My Settings</h2>
                         </DialogHeader>
