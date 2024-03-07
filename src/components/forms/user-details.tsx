@@ -50,7 +50,7 @@ import {
   FormDescription,
   Form,
 } from "@/components/ui/form";
-import { Switch } from "../ui/switch";
+import { Switch } from "@/components/ui/switch";
 
 type UserDetailsPageProps = {
   id: string;

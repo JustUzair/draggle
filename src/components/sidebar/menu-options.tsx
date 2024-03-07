@@ -213,7 +213,10 @@ const MenuOptions = ({
                   <CommandGroup heading="Accounts">
                     {!!subAccounts
                       ? subAccounts.map((subaccount) => (
-                          <CommandItem key={subaccount.id}>
+                          <CommandItem
+                            key={subaccount.id}
+                            className="hover:!bg-gradient my-2"
+                          >
                             {defaultOpen ? (
                               <Link
                                 href={`/subaccount/${subaccount.id}`}
@@ -309,15 +312,17 @@ const MenuOptions = ({
                     return (
                       <CommandItem
                         key={option.id}
-                        className="md:w-[320px] w-full"
+                        className="md:w-[320px] w-full hover:!bg-gradient"
                       >
-                        <Link
-                          href={option.link}
-                          className=" flex items-center gap-2 rounded-md md:w-full w-[320px]"
-                        >
-                          {val}
-                          <span>{option.name}</span>
-                        </Link>
+                        <SheetClose asChild>
+                          <Link
+                            href={option.link}
+                            className=" flex items-center gap-2 rounded-md md:w-full w-[320px]"
+                          >
+                            {val}
+                            <span>{option.name}</span>
+                          </Link>
+                        </SheetClose>
                       </CommandItem>
                     );
                   })}
