@@ -193,6 +193,7 @@ module.exports = withUt({
   ],
   plugins: [
     require("tailwindcss-animate"),
+
     addVariablesForColors,
     function ({ matchUtilities, theme }: any) {
       matchUtilities(

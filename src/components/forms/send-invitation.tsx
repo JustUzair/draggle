@@ -133,7 +133,11 @@ const SendInvitation: React.FC<SendInvitationProps> = ({ agencyId }) => {
                 </FormItem>
               )}
             />
-            <Button disabled={form.formState.isSubmitting} type="submit">
+            <Button
+              disabled={form.formState.isSubmitting}
+              className="dark:text-white"
+              type="submit"
+            >
               {form.formState.isSubmitting ? <Loading /> : "Send Invitation"}
             </Button>
           </form>

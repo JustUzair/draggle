@@ -281,7 +281,11 @@ const SubAccountDetails: React.FC<SubAccountDetailsProps> = ({
                 </FormItem>
               )}
             />
-            <Button type="submit" disabled={isLoading}>
+            <Button
+              type="submit"
+              disabled={isLoading}
+              className="dark:text-white"
+            >
               {isLoading ? <Loading /> : "Save Account Information"}
             </Button>
           </form>

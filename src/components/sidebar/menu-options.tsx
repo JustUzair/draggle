@@ -320,14 +320,18 @@ const MenuOptions = ({
                             className=" flex items-center gap-2 rounded-md md:w-full w-[320px]"
                           >
                             {val}
-                            <span>{option.name}</span>
+                            <span>
+                              {option.name == "Launchpad"
+                                ? "Get Started"
+                                : option.name}
+                            </span>
                           </Link>
                         </SheetClose>
                       </CommandItem>
                     );
                   })}
 
-                  <CommandItem className="absolute left-0 right-0 bottom-0 !bg-transparent !text-black dark:!text-white w-full">
+                  <CommandItem className="mt-5 !bg-transparent !text-black dark:!text-white w-full">
                     <Dialog>
                       <DialogTrigger asChild>
                         <Button

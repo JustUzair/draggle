@@ -70,13 +70,13 @@ const LaunchPadPage = async ({ params, searchParams }: Props) => {
       <div className="w-full h-full max-w-[800px]">
         <Card className="border-none">
           <CardHeader>
-            <CardTitle>Lets get started!</CardTitle>
+            <CardTitle>Get Started with your Account!</CardTitle>
             <CardDescription>
               Follow the steps below to get your account setup.
             </CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-4">
-            <div className="flex justify-between items-center w-full border p-4 rounded-lg gap-2">
+            <div className="flex justify-between items-center w-full border-[2px] border-primary/40 p-4 rounded-lg gap-2">
               <div className="flex md:items-center gap-4 flex-col md:!flex-row">
                 <Image
                   src="/appstore.png"
@@ -89,7 +89,7 @@ const LaunchPadPage = async ({ params, searchParams }: Props) => {
               </div>
               <Button className="dark:!text-white">Start</Button>
             </div>
-            <div className="flex justify-between items-center w-full border p-4 rounded-lg gap-2">
+            <div className="flex justify-between items-center w-full border-[2px] border-primary/40 p-4 rounded-lg gap-2">
               <div className="flex md:items-center gap-4 flex-col md:!flex-row">
                 <Image
                   src="/stripelogo.png"
@@ -117,7 +117,7 @@ const LaunchPadPage = async ({ params, searchParams }: Props) => {
                 </Link>
               )}
             </div>
-            <div className="flex justify-between items-center w-full border p-4 rounded-lg gap-2">
+            <div className="flex justify-between items-center w-full border-[2px] border-primary/40 p-4 rounded-lg gap-2">
               <div className="flex md:items-center gap-4 flex-col md:!flex-row">
                 <Image
                   src={agencyDetails.agencyLogo}

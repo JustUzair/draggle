@@ -126,9 +126,7 @@ export const saveActivityLogsNotification = async ({
 export const verifyAndAcceptInvitation = async () => {
   const user = await currentUser();
   // User is not logged in, redirect to sign-in page
-  if (!user) {
-    return redirect("/sign-in");
-  }
+  if (!user) return redirect("/sign-in");
 
   // check in invitation table if email of current user has status pending
   const invitationExists = await db.invitation.findUnique({
@@ -149,10 +147,9 @@ export const verifyAndAcceptInvitation = async () => {
       createdAt: new Date(),
       updatedAt: new Date(),
     });
-    // push notification to logs
     await saveActivityLogsNotification({
       agencyId: invitationExists?.agencyId,
-      description: "Accepted Invitation", // User joined
+      description: `Joined`,
       subaccountId: undefined,
     });
 
@@ -162,15 +159,13 @@ export const verifyAndAcceptInvitation = async () => {
           role: userDetails.role || "SUBACCOUNT_USER",
         },
       });
+
       await db.invitation.delete({
-        where: {
-          email: userDetails.email,
-        },
+        where: { email: userDetails.email },
       });
+
       return userDetails.agencyId;
-    } else {
-      return null;
-    }
+    } else return null;
   }
   // if no record is found, check if user is already linked to an agency
   else {
@@ -335,42 +330,42 @@ export const upsertSubAccount = async (subAccount: SubAccount) => {
           {
             name: "Launchpad",
             icon: "clipboardIcon",
-            link: `/subAccount/${subAccount.id}/launchpad`,
+            link: `/subaccount/${subAccount.id}/launchpad`,
           },
           {
             name: "Settings",
             icon: "settings",
-            link: `/subAccount/${subAccount.id}/settings`,
+            link: `/subaccount/${subAccount.id}/settings`,
           },
           {
             name: "Funnels",
             icon: "pipelines",
-            link: `/subAccount/${subAccount.id}/funnels`,
+            link: `/subaccount/${subAccount.id}/funnels`,
           },
           {
             name: "Media",
             icon: "database",
-            link: `/subAccount/${subAccount.id}/media`,
+            link: `/subaccount/${subAccount.id}/media`,
           },
           {
             name: "Automations",
             icon: "chip",
-            link: `/subAccount/${subAccount.id}/automations`,
+            link: `/subaccount/${subAccount.id}/automations`,
           },
           {
             name: "Pipelines",
             icon: "flag",
-            link: `/subAccount/${subAccount.id}/pipelines`,
+            link: `/subaccount/${subAccount.id}/pipelines`,
           },
           {
             name: "Contacts",
             icon: "person",
-            link: `/subAccount/${subAccount.id}/contacts`,
+            link: `/subaccount/${subAccount.id}/contacts`,
           },
           {
             name: "Dashboard",
             icon: "category",
-            link: `/subAccount/${subAccount.id}`,
+            link: `/subaccount/${subAccount.id}`,
           },
         ],
       },

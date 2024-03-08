@@ -1,11 +1,9 @@
 import React from "react";
 
-type Props = {
-  params: { subaccountId: string };
+type Props = {};
+
+const SubAccountIdPage = (props: Props) => {
+  return <div>SubAccountIdPage</div>;
 };
 
-const SubAccountByIdPage = ({ params }: Props) => {
-  return <div>{params.subaccountId}</div>;
-};
-
-export default SubAccountByIdPage;
+export default SubAccountIdPage;
