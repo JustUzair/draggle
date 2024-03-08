@@ -3,9 +3,20 @@
 import { clerkClient, currentUser } from "@clerk/nextjs";
 import { db } from "./db";
 import { redirect } from "next/navigation";
-import { Agency, Plan, Role, SubAccount, User, Media } from "@prisma/client";
+import {
+  Agency,
+  Plan,
+  Role,
+  SubAccount,
+  User,
+  Media,
+  Prisma,
+  Lane,
+  Ticket,
+} from "@prisma/client";
 import { v4 } from "uuid";
-import { CreateMediaType } from "./types";
+import { CreateFunnelFormSchema, CreateMediaType } from "./types";
+import { z } from "zod";
 
 export const getUserAuthDetails = async () => {
   const user = await currentUser();
@@ -519,5 +530,133 @@ export const deleteMedia = async (mediaId: string) => {
       id: mediaId,
     },
   });
+  return response;
+};
+
+export const getPipelineDetails = async (pipelineId: string) => {
+  const response = await db.pipeline.findUnique({
+    where: {
+      id: pipelineId,
+    },
+  });
+  return response;
+};
+
+export const getLanesWithTicketAndTags = async (pipelineId: string) => {
+  const response = await db.lane.findMany({
+    where: {
+      pipelineId: pipelineId,
+    },
+    orderBy: {
+      order: "asc",
+    },
+    include: {
+      Tickets: {
+        orderBy: {
+          order: "asc",
+        },
+        include: {
+          Tags: true,
+          Assigned: true,
+          Customer: true,
+        },
+      },
+    },
+  });
+  return response;
+};
+
+export const upsertFunnel = async (
+  subaccountId: string,
+  funnel: z.infer<typeof CreateFunnelFormSchema> & { liveProducts: string },
+  funnelId: string
+) => {
+  const response = await db.funnel.upsert({
+    where: { id: funnelId },
+    update: funnel,
+    create: {
+      ...funnel,
+      id: funnelId || v4(),
+      subAccountId: subaccountId,
+    },
+  });
+
+  return response;
+};
+
+export const upsertPipeline = async (
+  pipeline: Prisma.PipelineUncheckedCreateWithoutLaneInput
+) => {
+  const response = await db.pipeline.upsert({
+    where: { id: pipeline.id || v4() },
+    update: pipeline,
+    create: pipeline,
+  });
+
+  return response;
+};
+
+export const deletePipeline = async (pipelineId: string) => {
+  const response = await db.pipeline.delete({
+    where: { id: pipelineId },
+  });
+  return response;
+};
+
+export const updateLanesOrder = async (lanes: Lane[]) => {
+  try {
+    const updateTransaction = lanes.map((lane) => {
+      return db.lane.update({
+        where: { id: lane.id },
+        data: {
+          order: lane.order,
+        },
+      });
+    });
+    await db.$transaction(updateTransaction);
+    console.log("🟢 Lanes reordered 🟢");
+  } catch (error) {
+    console.log(error, "error while updating lanes' order");
+  }
+};
+export const updateTicketsOrder = async (tickets: Ticket[]) => {
+  try {
+    const updateTransaction = tickets.map((ticket) => {
+      return db.ticket.update({
+        where: { id: ticket.id },
+        data: {
+          order: ticket.order,
+          laneId: ticket.laneId,
+        },
+      });
+    });
+    await db.$transaction(updateTransaction);
+    console.log("🟢 tickets reordered 🟢");
+  } catch (error) {
+    console.log(error, "error while updating tickets' order");
+  }
+};
+
+export const upsertLane = async (lane: Prisma.LaneUncheckedCreateInput) => {
+  let order: number;
+
+  if (!lane.order) {
+    const lanes = await db.lane.findMany({
+      where: {
+        pipelineId: lane.pipelineId,
+      },
+    });
+
+    order = lanes.length;
+  } else {
+    order = lane.order;
+  }
+
+  const response = await db.lane.upsert({
+    where: { id: lane.id || v4() },
+    update: lane,
+    create: { ...lane, order },
+  });
+
   return response;
 };
