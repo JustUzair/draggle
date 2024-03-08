@@ -29,7 +29,7 @@ const MediaComponent = ({ data, subaccountId }: Props) => {
         <CommandList className="pb-40 max-h-full ">
           <CommandEmpty>No Media Files</CommandEmpty>
           <CommandGroup heading="Media Files">
-            <div className="flex flex-wrap gap-4 pt-4">
+            <div className="flex flex-wrap lg:justify-normal md:justify-normal justify-center gap-4 pt-4">
               {data?.Media.map((file) => (
                 <CommandItem
                   key={file.id}

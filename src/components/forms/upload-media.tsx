@@ -27,6 +27,7 @@ import { Button } from "@/components/ui/button";
 
 type Props = {
   subaccountId: string;
+  setClose: () => void;
 };
 
 const formSchema = z.object({
@@ -34,7 +35,7 @@ const formSchema = z.object({
   name: z.string().min(1, { message: "Name is required" }),
 });
 
-const UploadMediaForm = ({ subaccountId }: Props) => {
+const UploadMediaForm = ({ subaccountId, setClose }: Props) => {
   const { toast } = useToast();
   const router = useRouter();
   const form = useForm<z.infer<typeof formSchema>>({
@@ -60,6 +61,7 @@ const UploadMediaForm = ({ subaccountId }: Props) => {
         description: "Your media file was uploaded successfully!!",
         variant: "default",
       });
+      setClose();
       router.refresh();
     } catch (error) {
       console.log(error);

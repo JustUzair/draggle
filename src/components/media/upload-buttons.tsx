@@ -23,7 +23,7 @@ const MediaUploadButton = ({ subaccountId }: Props) => {
             subheading="Upload your media to the bucket and access it all at one place."
             defaultOpen={false}
           >
-            <UploadMediaForm subaccountId={subaccountId} />
+            <UploadMediaForm subaccountId={subaccountId} setClose={setClose} />
           </CustomModal>
         );
       }}

@@ -49,8 +49,15 @@ const MediaCard = ({ file }: Props) => {
             <p className="text-primary dark:text-white font-bold text-base">
               {file.name}
             </p>
-            <p className="text-zinc-600 dark:text-muted-foreground !text-sm">
-              {file.createdAt.toDateString()}
+            <p className="text-zinc-600 dark:text-muted-foreground !text-sm break-words">
+              {file.createdAt.toLocaleString("en-IN", {
+                month: "short",
+                day: "numeric",
+                year: "numeric",
+                hour: "2-digit",
+                minute: "numeric",
+                timeZoneName: "short",
+              })}
             </p>
             <div className="absolute top-4 right-4 p-[1px] cursor-pointer ">
               <DropdownMenuTrigger>
