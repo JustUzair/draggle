@@ -27,6 +27,7 @@ import { Button } from "../ui/button";
 
 type Props = {
   subaccountId: string;
+  setClose: () => void;
 };
 
 const formSchema = z.object({
