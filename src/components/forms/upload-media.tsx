@@ -11,7 +11,7 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
+} from "../ui/card";
 import {
   Form,
   FormControl,
@@ -19,15 +19,14 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "@/components/ui/form";
+} from "../ui/form";
 import { createMedia, saveActivityLogsNotification } from "@/lib/queries";
-import { Input } from "@/components/ui/input";
-import FileUpload from "@/components/global/file-upload";
-import { Button } from "@/components/ui/button";
+import { Input } from "../ui/input";
+import FileUpload from "../global/file-upload";
+import { Button } from "../ui/button";
 
 type Props = {
   subaccountId: string;
-  setClose: () => void;
 };
 
 const formSchema = z.object({
@@ -35,7 +34,7 @@ const formSchema = z.object({
   name: z.string().min(1, { message: "Name is required" }),
 });
 
-const UploadMediaForm = ({ subaccountId, setClose }: Props) => {
+const UploadMediaForm = ({ subaccountId }: Props) => {
   const { toast } = useToast();
   const router = useRouter();
   const form = useForm<z.infer<typeof formSchema>>({
@@ -49,6 +48,7 @@ const UploadMediaForm = ({ subaccountId, setClose }: Props) => {
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     try {
+      // @ts-ignore
       const response = await createMedia(subaccountId, values);
       await saveActivityLogsNotification({
         agencyId: undefined,
@@ -56,12 +56,7 @@ const UploadMediaForm = ({ subaccountId, setClose }: Props) => {
         subaccountId,
       });
 
-      toast({
-        title: "Media Uploaded",
-        description: "Your media file was uploaded successfully!!",
-        variant: "default",
-      });
-      setClose();
+      toast({ title: "Succes", description: "Uploaded media" });
       router.refresh();
     } catch (error) {
       console.log(error);
@@ -115,7 +110,7 @@ const UploadMediaForm = ({ subaccountId, setClose }: Props) => {
                 </FormItem>
               )}
             />
-            <Button type="submit" className="mt-4 text-white">
+            <Button type="submit" className="mt-4">
               Upload Media
             </Button>
           </form>
