@@ -3,6 +3,7 @@
 import { Contact, Ticket, User, Agency } from "@prisma/client";
 import React, { createContext, useContext, useEffect, useState } from "react";
 import LoadingPage from "@/components/global/loading-page";
+import { TicketDetails } from "@/lib/types";
 
 interface ModalProviderProps {
   children: React.ReactNode;
@@ -11,7 +12,7 @@ interface ModalProviderProps {
 export type ModalData = {
   user?: User;
   contact?: Contact;
-  ticket?: Ticket;
+  ticket?: TicketDetails[0];
   agency?: Agency;
 };
 
