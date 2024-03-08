@@ -581,24 +581,6 @@ export const upsertPipeline = async (
   return response;
 };
 
-export const upsertFunnel = async (
-  subaccountId: string,
-  funnel: z.infer<typeof CreateFunnelFormSchema> & { liveProducts: string },
-  funnelId: string
-) => {
-  const response = await db.funnel.upsert({
-    where: { id: funnelId },
-    update: funnel,
-    create: {
-      ...funnel,
-      id: funnelId || v4(),
-      subAccountId: subaccountId,
-    },
-  });
-
-  return response;
-};
-
 export const deletePipeline = async (pipelineId: string) => {
   const response = await db.pipeline.delete({
     where: { id: pipelineId },
@@ -790,4 +772,23 @@ export const _getTicketsWithAllRelations = async (laneId: string) => {
     },
   });
   return response;
+};
+
+export const upsertFunnel = async (
+  subaccountId: string,
+  funnelId: string,
+  funnel: z.infer<typeof CreateFunnelFormSchema> & { liveProducts: string }
+) => {
+  const response = await db.funnel.upsert({
+    where: {
+      id: funnelId,
+    },
+    update: funnel,
+    // @ts-ignore
+    create: {
+      subAccountId: subaccountId,
+      ...funnel,
+      id: v4(),
+    },
+  });
 };
