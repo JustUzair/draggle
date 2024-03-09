@@ -213,7 +213,7 @@ const TagCreator = ({ getSelectedTags, subAccountId, defaultTags }: Props) => {
                   <AlertDialogFooter className="items-center">
                     <AlertDialogCancel>Cancel</AlertDialogCancel>
                     <AlertDialogAction
-                      className="bg-destructive"
+                      className="bg-destructive hover:bg-destructive/80 text-white"
                       onClick={() => handleDeleteTag(tag.id)}
                     >
                       Delete Tag

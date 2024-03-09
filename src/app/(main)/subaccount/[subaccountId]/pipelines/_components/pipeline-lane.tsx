@@ -138,7 +138,7 @@ const PipelineLane: React.FC<PipelaneLaneProps> = ({
           <div
             {...provided.draggableProps}
             ref={provided.innerRef}
-            className="h-full"
+            className="h-full pipeline-lane"
           >
             <AlertDialog>
               <DropdownMenu>

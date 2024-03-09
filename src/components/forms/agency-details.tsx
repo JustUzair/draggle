@@ -97,7 +97,8 @@ const AgencyDetails = ({ data }: Props) => {
   const handleSubmit = async (values: z.infer<typeof FormSchema>) => {
     try {
       let newUserData;
-      let customerId;
+      let custId;
+
       if (!data?.id) {
         const bodyData = {
           email: values.companyEmail,
@@ -120,34 +121,21 @@ const AgencyDetails = ({ data }: Props) => {
             state: values.zipCode,
           },
         };
+        const customerResponse = await fetch("/api/stripe/create-customer", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(bodyData),
+        });
+        const customerData: { customerId: string } =
+          await customerResponse.json();
+        custId = customerData.customerId;
       }
       // WIP : add custId
       newUserData = await initUser({ role: "AGENCY_OWNER" });
-      // if (!data?.id) {
-      //   await upsertAgency({
-      //     id: data?.id ? data.id : v4(),
-      //     address: values.address,
-      //     agencyLogo: values.agencyLogo,
-      //     city: values.city,
-      //     companyPhone: values.companyPhone,
-      //     country: values.country,
-      //     name: values.name,
-      //     state: values.state,
-      //     whiteLabel: values.whiteLabel,
-      //     zipCode: values.zipCode,
-      //     createdAt: new Date(),
-      //     updatedAt: new Date(),
-      //     companyEmail: values.companyEmail,
-      //     connectAccountId: "",
-      //     goal: 5,
-      //   });
-      //   toast({
-      //     title: "Created Agency",
-      //     description:
-      //       "Your agency has been setup successsfully. We look forward to having you onboard.",
-      //   });
-      //   return router.refresh();
-      // }
+      if (!data?.customerId && !custId) return;
+
       const response = await upsertAgency({
         id: data?.id ? data.id : v4(),
         address: values.address,
@@ -164,6 +152,7 @@ const AgencyDetails = ({ data }: Props) => {
         companyEmail: values.companyEmail,
         connectAccountId: "",
         goal: 5,
+        customerId: data?.customerId || custId || "",
       });
       toast({
         title: "Created Agency",
@@ -451,10 +440,10 @@ const AgencyDetails = ({ data }: Props) => {
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter className="flex items-center">
-              <AlertDialogCancel className="mb-2">Cancel</AlertDialogCancel>
+              <AlertDialogCancel className="">Cancel</AlertDialogCancel>
               <AlertDialogAction
                 disabled={deletingAgency}
-                className="bg-destructive hover:bg-destructive"
+                className="bg-destructive hover:bg-destructive text-white"
                 onClick={handleDeleteAgency}
               >
                 Delete

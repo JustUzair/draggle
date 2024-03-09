@@ -109,7 +109,7 @@ export const columns: ColumnDef<UsersWithAgencySubAccountPermissionsSidebarOptio
                 ownedAccounts.map((account) => (
                   <Badge
                     key={account.id}
-                    className="bg-amber-100 rounded-md text-md w-fit whitespace-nowrap"
+                    className="bg-amber-100 text-amber-900 hover:bg-amber-50 rounded-md text-md w-fit whitespace-nowrap"
                   >
                     Sub Account - {account.SubAccount.name}
                   </Badge>

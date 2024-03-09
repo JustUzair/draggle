@@ -16,7 +16,7 @@ import Notification from "@/components/icons/notification";
 import Payment from "@/components/icons/payment";
 import Person from "@/components/icons/person";
 import Pipelines from "@/components/icons/pipelines";
-import PluraCategory from "@/components/icons/plura-category";
+import DraggleCategory from "@/components/icons/draggle-category";
 import Power from "@/components/icons/power";
 import Receipt from "@/components/icons/receipt";
 import Send from "@/components/icons/send";
@@ -31,7 +31,7 @@ import Warning from "@/components/icons/warning";
 export const pricingCards = [
   {
     title: "Starter",
-    description: "Perfect for trying out plura",
+    description: "Perfect for trying out draggle",
     price: "Free",
     duration: "",
     highlight: "Key features",
@@ -41,20 +41,20 @@ export const pricingCards = [
   {
     title: "Unlimited Saas",
     description: "The ultimate agency kit",
-    price: "$199",
+    price: "₹14000",
     duration: "month",
     highlight: "Key features",
     features: ["Rebilling", "24/7 Support team"],
-    priceId: "price_1OYxkqFj9oKEERu1KfJGWxgN",
+    priceId: "price_1OsTheSAyLucpDRxM3d9hWbm",
   },
   {
     title: "Basic",
     description: "For serious agency owners",
-    price: "$49",
+    price: "₹4000",
     duration: "month",
     highlight: "Everything in Starter, plus",
     features: ["Unlimited Sub accounts", "Unlimited Team members"],
-    priceId: "price_1OYxkqFj9oKEERu1NbKUxXxN",
+    priceId: "price_1OsTheSAyLucpDRx5xgvRivX",
   },
 ];
 
@@ -197,11 +197,15 @@ export const icons = [
   {
     value: "category",
     label: "Category",
-    path: PluraCategory,
+    path: DraggleCategory,
   },
   {
     value: "clipboardIcon",
     label: "Clipboard Icon",
     path: ClipboardIcon,
   },
+];
+
+export const addOnProducts = [
+  { title: "Priority Support", id: "prod_PhtffkZSmllZSL" },
 ];

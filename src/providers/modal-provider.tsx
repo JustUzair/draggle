@@ -1,9 +1,9 @@
 "use client";
 
-import { Contact, Ticket, User, Agency } from "@prisma/client";
+import { Contact, Ticket, User, Agency, Plan } from "@prisma/client";
 import React, { createContext, useContext, useEffect, useState } from "react";
 import LoadingPage from "@/components/global/loading-page";
-import { TicketDetails } from "@/lib/types";
+import { PricesList, TicketDetails } from "@/lib/types";
 
 interface ModalProviderProps {
   children: React.ReactNode;
@@ -14,6 +14,10 @@ export type ModalData = {
   contact?: Contact;
   ticket?: TicketDetails[0];
   agency?: Agency;
+  plans?: {
+    defaultPriceId: Plan;
+    plans: PricesList["data"];
+  };
 };
 
 type ModalContextType = {

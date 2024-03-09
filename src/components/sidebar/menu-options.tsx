@@ -331,12 +331,12 @@ const MenuOptions = ({
                     );
                   })}
 
-                  <CommandItem className="mt-5 !bg-transparent !text-black dark:!text-white w-full">
+                  <CommandItem className="mt-5 !bg-transparent text-white w-full">
                     <Dialog>
                       <DialogTrigger asChild>
                         <Button
                           variant="outline"
-                          className="self-end bg-muted flex items-center"
+                          className="self-end  flex items-center bg-primary dark:bg-secondary"
                         >
                           Change Appearance
                           <Palette className="h-5 w-5 ml-2" />
