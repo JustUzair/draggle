@@ -43,7 +43,7 @@ export default function Home() {
       <div className="absolute pointer-events-none inset-0 flex items-center justify-center   [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]"></div>
 
       <p className="mx-auto lg:text-9xl md:text-9xl text-7xl font-bold text-center relative z-20 bg-clip-text text-transparent bg-gradient-to-t from-primary to-purple-400 dark:to-purple-400  py-5 lg:my-20">
-        Draggle
+        draggle.
       </p>
       {/* Chnage THIS */}
       <MacbookScroll

@@ -5,7 +5,7 @@ import "./globals.css";
 import SubLayout from "./sub-layout";
 
 export const metadata: Metadata = {
-  title: "Draggle",
+  title: "draggle",
   description: "Empowering Creativity, One Click at a Time",
   icons: ["/draggle-logo.png"],
 };

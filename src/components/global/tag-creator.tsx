@@ -188,7 +188,7 @@ const TagCreator = ({ getSelectedTags, subAccountId, defaultTags }: Props) => {
             {tags.map((tag) => (
               <CommandItem
                 key={tag.id}
-                className="hover:!bg-secondary !bg-transparent flex items-center justify-between !font-light cursor-pointer"
+                className="hover:!bg-transparent  dark:hover:!bg-secondary !bg-transparent flex items-center justify-between !font-light"
               >
                 <div onClick={() => handleAddSelections(tag)}>
                   <TagComponent title={tag.name} colorName={tag.color} />
@@ -223,7 +223,14 @@ const TagCreator = ({ getSelectedTags, subAccountId, defaultTags }: Props) => {
               </CommandItem>
             ))}
           </CommandGroup>
-          <CommandEmpty>No results found.</CommandEmpty>
+          <CommandEmpty>
+            {"Didn't find what you were looking for? "}
+
+            <br />
+            <span className="font-semibold text-lime-700 dark:text-lime-200">
+              Create a new tag!
+            </span>
+          </CommandEmpty>
         </CommandList>
       </Command>
     </AlertDialog>

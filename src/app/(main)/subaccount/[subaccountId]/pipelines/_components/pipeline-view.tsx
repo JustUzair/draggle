@@ -1,5 +1,4 @@
 "use client";
-
 import LaneForm from "@/components/forms/lane-form";
 import CustomModal from "@/components/global/custom-modal";
 import { Button } from "@/components/ui/button";
@@ -15,11 +14,12 @@ import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import { DragDropContext, DropResult, Droppable } from "@hello-pangea/dnd";
 import PipelineLane from "./pipeline-lane";
+
 type Props = {
   lanes: LaneDetail[];
-  pipelineDetails: PipelineDetailsWithLanesCardsTagsTickets;
   pipelineId: string;
   subaccountId: string;
+  pipelineDetails: PipelineDetailsWithLanesCardsTagsTickets;
   updateLanesOrder: (lanes: Lane[]) => Promise<void>;
   updateTicketsOrder: (tickets: Ticket[]) => Promise<void>;
 };
@@ -40,6 +40,14 @@ const PipelineView = ({
     setAllLanes(lanes);
   }, [lanes]);
 
+  const ticketsFromAllLanes: TicketAndTags[] = [];
+  lanes.forEach((item) => {
+    item.Tickets.forEach((i) => {
+      ticketsFromAllLanes.push(i);
+    });
+  });
+  const [allTickets, setAllTickets] = useState(ticketsFromAllLanes);
+
   const handleAddLane = () => {
     setOpen(
       <CustomModal
@@ -51,15 +59,7 @@ const PipelineView = ({
     );
   };
 
-  const ticketsFromAllLanes: TicketAndTags[] = [];
-
-  lanes.forEach((lane) =>
-    lane.Tickets.forEach((ticket) => {
-      ticketsFromAllLanes.push(ticket);
-    })
-  );
-
-  const onDragEnd = (dropResult: DropResult) => {
+  const onDragEnd = async (dropResult: DropResult) => {
     console.log(dropResult);
     const { destination, source, type } = dropResult;
     if (
@@ -70,80 +70,83 @@ const PipelineView = ({
       return;
     }
 
-    // switch (type) {
-    //   case "lane": {
-    //     const newLanes = [...allLanes]
-    //       .toSpliced(source.index, 1)
-    //       .toSpliced(destination.index, 0, allLanes[source.index])
-    //       .map((lane, idx) => {
-    //         return { ...lane, order: idx };
-    //       });
+    switch (type) {
+      case "lane": {
+        const newLanes = [...allLanes]
+          // @ts-ignore
+          .toSpliced(source.index, 1)
+          .toSpliced(destination.index, 0, allLanes[source.index])
+          // @ts-ignore
 
-    //     setAllLanes(newLanes);
-    //     updateLanesOrder(newLanes);
-    //   }
+          .map((lane, idx) => {
+            return { ...lane, order: idx };
+          });
 
-    //   case "ticket": {
-    //     let newLanes = [...allLanes];
-    //     const originLane = newLanes.find(
-    //       (lane) => lane.id === source.droppableId
-    //     );
-    //     const destinationLane = newLanes.find(
-    //       (lane) => lane.id === destination.droppableId
-    //     );
+        setAllLanes(newLanes);
+        updateLanesOrder(newLanes);
+      }
 
-    //     if (!originLane || !destinationLane) {
-    //       return;
-    //     }
+      case "ticket": {
+        let newLanes = [...allLanes];
+        const originLane = newLanes.find(
+          (lane) => lane.id === source.droppableId
+        );
+        const destinationLane = newLanes.find(
+          (lane) => lane.id === destination.droppableId
+        );
 
-    //     if (source.droppableId === destination.droppableId) {
-    //       const newOrderedTickets = [...originLane.Tickets]
-    //         .toSpliced(source.index, 1)
-    //         .toSpliced(destination.index, 0, originLane.Tickets[source.index])
-    //         .map((item, idx) => {
-    //           return { ...item, order: idx };
-    //         });
-    //       originLane.Tickets = newOrderedTickets;
-    //       setAllLanes(newLanes);
-    //       updateTicketsOrder(newOrderedTickets);
-    //       router.refresh();
-    //     } else {
-    //       const [currentTicket] = originLane.Tickets.splice(source.index, 1);
+        if (!originLane || !destinationLane) {
+          return;
+        }
 
-    //       originLane.Tickets.forEach((ticket, idx) => {
-    //         ticket.order = idx;
-    //       });
+        if (source.droppableId === destination.droppableId) {
+          const newOrderedTickets = [...originLane.Tickets]
+            // @ts-ignore
 
-    //       destinationLane.Tickets.splice(destination.index, 0, {
-    //         ...currentTicket,
-    //         laneId: destination.droppableId,
-    //       });
+            .toSpliced(source.index, 1)
+            .toSpliced(destination.index, 0, originLane.Tickets[source.index])
+            // @ts-ignore
 
-    //       destinationLane.Tickets.forEach((ticket, idx) => {
-    //         ticket.order = idx;
-    //       });
-    //       setAllLanes(newLanes);
-    //       updateTicketsOrder([
-    //         ...destinationLane.Tickets,
-    //         ...originLane.Tickets,
-    //       ]);
-    //       router.refresh();
-    //     }
-    //   }
-    // }
+            .map((item, idx) => {
+              return { ...item, order: idx };
+            });
+          originLane.Tickets = newOrderedTickets;
+          setAllLanes(newLanes);
+          updateTicketsOrder(newOrderedTickets);
+          router.refresh();
+        } else {
+          const [currentTicket] = originLane.Tickets.splice(source.index, 1);
+
+          originLane.Tickets.forEach((ticket, idx) => {
+            ticket.order = idx;
+          });
+
+          destinationLane.Tickets.splice(destination.index, 0, {
+            ...currentTicket,
+            laneId: destination.droppableId,
+          });
+
+          destinationLane.Tickets.forEach((ticket, idx) => {
+            ticket.order = idx;
+          });
+          setAllLanes(newLanes);
+          updateTicketsOrder([
+            ...destinationLane.Tickets,
+            ...originLane.Tickets,
+          ]);
+          router.refresh();
+        }
+      }
+    }
   };
-  const [allTickets, setAllTickets] =
-    useState<TicketAndTags[]>(ticketsFromAllLanes);
+
   return (
-    <DragDropContext onDragEnd={() => {}}>
+    <DragDropContext onDragEnd={onDragEnd}>
       <div className="bg-white/60 dark:bg-background/60 rounded-xl p-4 use-automation-zoom-in">
         <div className="flex items-center justify-between">
           <h1 className="text-2xl">{pipelineDetails?.name}</h1>
-          <Button
-            className="flex items-center text-white"
-            onClick={handleAddLane}
-          >
-            <Plus size={15} className="mr-2" />
+          <Button className="flex items-center gap-4" onClick={handleAddLane}>
+            <Plus size={15} />
             Create Lane
           </Button>
         </div>

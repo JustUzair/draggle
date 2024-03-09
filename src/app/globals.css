@@ -128,7 +128,7 @@
   background: #1d2b64 !important;
 }
 
-*::-webkit-scrollbar-thumb {
+* ::-webkit-scrollbar-thumb {
   -webkit-border-radius: 10px;
   border-radius: 10px;
   width: 4px !important;
@@ -136,11 +136,17 @@
   background: #8d54e980 !important;
 }
 
-*::-webkit-scrollbar-corner {
+* ::-webkit-scrollbar-corner {
   visibility: hidden !important;
   display: none !important;
 }
 
-*::-webkit-scrollbar {
+* ::-webkit-scrollbar {
   width: 5px;
+}
+
+.pipeline-lane ::-webkit-scrollbar {
+  width: 0px !important;
+  visibility: hidden !important;
+  display: none !important;
 }
