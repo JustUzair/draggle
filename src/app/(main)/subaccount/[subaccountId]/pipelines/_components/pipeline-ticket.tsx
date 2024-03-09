@@ -145,7 +145,14 @@ const PipelineTicket = ({
                       </DropdownMenuTrigger>
                     </CardTitle>
                     <span className="text-muted-foreground text-xs">
-                      {new Date().toLocaleDateString()}
+                      {new Date().toLocaleString("en-IN", {
+                        month: "short",
+                        day: "numeric",
+                        year: "numeric",
+                        hour: "2-digit",
+                        minute: "numeric",
+                        timeZoneName: "short",
+                      })}
                     </span>
                     <div className="flex items-center flex-wrap gap-2">
                       {ticket.Tags.map((tag) => (
@@ -185,7 +192,17 @@ const PipelineTicket = ({
                               <Contact2 className="mr-2 h-4 w-4 opacity-70" />
                               <span className="text-xs text-muted-foreground">
                                 Joined{" "}
-                                {ticket.Customer?.createdAt.toLocaleDateString()}
+                                {ticket.Customer?.createdAt.toLocaleString(
+                                  "en-IN",
+                                  {
+                                    month: "short",
+                                    day: "numeric",
+                                    year: "numeric",
+                                    hour: "2-digit",
+                                    minute: "numeric",
+                                    timeZoneName: "short",
+                                  }
+                                )}
                               </span>
                             </div>
                           </div>

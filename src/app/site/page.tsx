@@ -40,7 +40,7 @@ export default function Home() {
   return (
     <div className="w-full pb-96 dark:bg-dot-white/[0.15] bg-dot-black/[0.25] relative flex flex-col items-center justify-center">
       {/* Radial gradient for the container to give a faded look */}
-      <div className="absolute pointer-events-none inset-0 flex items-center justify-center   [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]"></div>
+      <div className="absolute pointer-events-none inset-0 flex items-center justify-center  [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]"></div>
 
       <p className="mx-auto lg:text-9xl md:text-9xl text-7xl font-bold text-center relative z-20 bg-clip-text text-transparent bg-gradient-to-t from-primary to-purple-400 dark:to-purple-400  py-5 lg:my-20">
         draggle.
@@ -155,12 +155,12 @@ const MacbookScroll = ({
   const scaleX = useTransform(
     scrollYProgress,
     [0, 0.3],
-    [1.2, isMobile ? 1 : 1.5]
+    [1.2, isMobile ? 1 : 1.3]
   );
   const scaleY = useTransform(
     scrollYProgress,
     [0, 0.3],
-    [0.6, isMobile ? 1 : 1.5]
+    [0.6, isMobile ? 1 : 1.3]
   );
   const translate = useTransform(scrollYProgress, [0, 1], [0, 900]);
   const rotate = useTransform(scrollYProgress, [0.1, 0.12, 0.3], [-28, -28, 0]);
@@ -170,7 +170,7 @@ const MacbookScroll = ({
   return (
     <div
       ref={ref}
-      className="min-h-[50vh] mb-[420px] md:mb-[750px] lg:mb-[1200px] flex flex-col items-center py-0 md:pt-0 md:pb-10 justify-start flex-shrink-0 [perspective:800px] transform scale-[.5] md:scale-[.85] lg:scale-[1.2] "
+      className="mb-[420px] md:mb-[750px] lg:mb-[1000px] flex flex-col items-center py-0 md:pt-0 md:pb-10 justify-start flex-shrink-0 [perspective:800px] transform scale-[.5] md:scale-[.85] lg:scale-[1.1] "
     >
       <motion.h2
         style={{
@@ -271,7 +271,7 @@ const Lid = ({
           alt="aceternity logo"
           quality={80}
           fill
-          className="object-cover object-left-top absolute rounded-lg inset-0 h-full w-full"
+          className="object-cover object-left-top absolute rounded-lg inset-0 h-[full] w-[full]"
         />
       </motion.div>
     </div>

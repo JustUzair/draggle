@@ -99,7 +99,17 @@ const InfoBar = ({ notifications, subAccountId, className, role }: Props) => {
                         </span>
                       </p>
                       <small className="text-xs text-muted-foreground">
-                        {new Date(notification.createdAt).toLocaleDateString()}
+                        {new Date(notification.createdAt).toLocaleString(
+                          "en-IN",
+                          {
+                            month: "short",
+                            day: "numeric",
+                            year: "numeric",
+                            hour: "2-digit",
+                            minute: "numeric",
+                            timeZoneName: "short",
+                          }
+                        )}
                       </small>
                     </div>
                   </div>

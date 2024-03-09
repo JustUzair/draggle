@@ -145,8 +145,11 @@ const PipelineView = ({
       <div className="bg-white/60 dark:bg-background/60 rounded-xl p-4 use-automation-zoom-in">
         <div className="flex items-center justify-between">
           <h1 className="text-2xl">{pipelineDetails?.name}</h1>
-          <Button className="flex items-center gap-4" onClick={handleAddLane}>
-            <Plus size={15} />
+          <Button
+            className="flex items-center text-white"
+            onClick={handleAddLane}
+          >
+            <Plus size={15} className="mr-1" />
             Create Lane
           </Button>
         </div>
