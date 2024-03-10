@@ -306,7 +306,7 @@ model Funnel {
   subAccountId  String
   SubAccount    SubAccount   @relation(fields: [subAccountId], references: [id], onDelete: Cascade)
   FunnelPages   FunnelPage[]
-  liveProducts  String?      @default("[]")
+  liveProducts  String?      @db.LongText()
   ClassName     ClassName[]
 
   @@index([subAccountId])

@@ -40,8 +40,6 @@ const SubscriptionFormWrapper = ({ customerId, planExists }: Props) => {
       appearance: {
         theme: resolvedTheme === "dark" ? "night" : "stripe",
       },
-
-      loader: "always",
     }),
     [subscription]
   );
@@ -107,6 +105,7 @@ const SubscriptionFormWrapper = ({ customerId, planExists }: Props) => {
             {selectedPriceId === price.id && (
               <div className="w-2 h-2 bg-emerald-500 rounded-full absolute top-4 right-4" />
             )}
+            {/* {price.id} */}
           </Card>
         ))}
 

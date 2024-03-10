@@ -54,9 +54,13 @@ const page = async ({ params }: Props) => {
     ...charges.data.map((charge) => ({
       description: charge.description,
       id: charge.id,
-      date: `${new Date(charge.created * 1000).toLocaleTimeString()} ${new Date(
-        charge.created * 1000
-      ).toLocaleDateString()}`,
+      date: `${new Date(charge.created * 1000).toLocaleString("en-IN", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+
+        timeZoneName: "short",
+      })} ${new Date(charge.created * 1000).toLocaleDateString()}`,
       status: "Paid",
       amount: `₹${charge.amount / 100}`,
     })),
