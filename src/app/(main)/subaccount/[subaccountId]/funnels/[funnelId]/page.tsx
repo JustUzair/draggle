@@ -5,6 +5,7 @@ import BlurPage from "@/components/global/blur-page";
 import Link from "next/link";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import FunnelSettings from "./_components/funnel-settings";
+import FunnelSteps from "./_components/funnel-steps";
 
 type Props = {
   params: { funnelId: string; subaccountId: string };
@@ -31,12 +32,12 @@ const FunnelIdPage = async ({ params }: Props) => {
           <TabsTrigger value="settings">Settings</TabsTrigger>
         </TabsList>
         <TabsContent value="steps">
-          {/* <FunnelSteps
+          <FunnelSteps
             funnel={funnelPages}
             subaccountId={params.subaccountId}
             pages={funnelPages.FunnelPages}
             funnelId={params.funnelId}
-          /> */}
+          />
         </TabsContent>
         <TabsContent value="settings">
           <FunnelSettings

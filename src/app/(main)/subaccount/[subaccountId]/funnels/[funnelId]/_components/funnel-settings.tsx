@@ -13,6 +13,11 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import FunnelProductsTable from "./funnel-products-table";
+import { toast } from "@/components/ui/use-toast";
+import Link from "next/link";
+import { getStripeOAuthLink } from "@/lib/utils";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { RocketIcon } from "lucide-react";
 
 interface FunnelSettingsProps {
   subaccountId: string;
@@ -32,7 +37,30 @@ const FunnelSettings: React.FC<FunnelSettingsProps> = async ({
   });
 
   if (!subaccountDetails) return;
-  if (!subaccountDetails.connectAccountId) return;
+  if (!subaccountDetails.connectAccountId) {
+    const stripeOAuthLink = getStripeOAuthLink(
+      "subaccount",
+      `launchpad___${subaccountDetails.id}`
+    );
+    return (
+      <>
+        <Alert className="max-w-[320px] mx-auto bg-primary/10 dark:bg-secondary my-10">
+          <AlertTitle>
+            You {"haven't"} connected your stripe account yet!
+          </AlertTitle>
+          <AlertDescription className="flex flex-col items-center ">
+            Connect your stripe account to import and sell products on draggle.
+            <Link
+              className="bg-emerald-600 py-2 px-4 rounded-md flex items-center gap-2 text-white grow w-[100%] justify-center mt-4"
+              href={stripeOAuthLink}
+            >
+              Connect Stripe Now <RocketIcon className="h-4 w-4" />
+            </Link>
+          </AlertDescription>
+        </Alert>
+      </>
+    );
+  }
   //   get stripe product into draggle from stripe dashboard
   const products = await getConnectAccountProducts(
     subaccountDetails.connectAccountId

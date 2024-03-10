@@ -17,7 +17,7 @@ import {
   DragStart,
   DropResult,
   Droppable,
-} from "react-beautiful-dnd";
+} from "@hello-pangea/dnd";
 import Link from "next/link";
 import FunnelPagePlaceholder from "@/components/icons/funnel-page-placeholder";
 
@@ -61,13 +61,16 @@ const FunnelSteps = ({ funnel, funnelId, pages, subaccountId }: Props) => {
     }
     //change state
     const newPageOrder = [...pagesState]
+      // @ts-ignore
       .toSpliced(source.index, 1)
       .toSpliced(destination.index, 0, pagesState[source.index])
+      // @ts-ignore
       .map((page, idx) => {
         return { ...page, order: idx };
       });
 
     setPagesState(newPageOrder);
+    // @ts-ignore
     newPageOrder.forEach(async (page, index) => {
       try {
         await upsertFunnelPage(
@@ -139,7 +142,7 @@ const FunnelSteps = ({ funnel, funnelId, pages, subaccountId }: Props) => {
             )}
           </ScrollArea>
           <Button
-            className="mt-4 w-full"
+            className="mt-4 w-full text-white"
             onClick={() => {
               setOpen(
                 <CustomModal
