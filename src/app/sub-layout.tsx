@@ -4,6 +4,8 @@ import { ThemeProvider } from "@/providers/theme-provider";
 import { DM_Sans } from "next/font/google";
 import ModalProvider from "@/providers/modal-provider";
 import { Toaster } from "@/components/ui/toaster";
+
+import { Toaster as SonnerToaster } from "@/components/ui/sonner";
 const font = DM_Sans({ subsets: ["latin"] });
 const SubLayout = ({ children }: { children: React.ReactNode }) => {
   return (
@@ -18,6 +20,7 @@ const SubLayout = ({ children }: { children: React.ReactNode }) => {
           <ModalProvider>
             {children}
             <Toaster />
+            <SonnerToaster position="bottom-center" />
           </ModalProvider>
         </ThemeProvider>
       </body>

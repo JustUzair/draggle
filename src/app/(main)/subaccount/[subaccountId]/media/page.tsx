@@ -1,7 +1,7 @@
 import React from "react";
 import { getMedia } from "@/lib/queries";
 import BlurPage from "@/components/global/blur-page";
-import MediaComponent from "@/components/media/media-component";
+import MediaComponent from "@/components/media";
 type Props = {
   params: { subaccountId: string };
 };
