@@ -104,6 +104,18 @@ const SettingsTab = (props: Props) => {
                 />
               </div>
             )}
+          {state.editor.selectedElement.type === "video" &&
+            !Array.isArray(state.editor.selectedElement.content) && (
+              <div className="flex flex-col gap-2">
+                <p className="text-muted-foreground">Custom YT Video Link</p>
+                <Input
+                  id="src"
+                  placeholder="Your video link here"
+                  onChange={handleChangeCustomValues}
+                  value={state.editor.selectedElement.content.src}
+                />
+              </div>
+            )}
         </AccordionContent>
       </AccordionItem>
       <AccordionItem value="Typography" className="px-6 py-0  border-y-[1px]">

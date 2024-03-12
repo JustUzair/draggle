@@ -66,7 +66,7 @@ const MediaCard = ({ file }: Props) => {
             </div>
           </div>
 
-          <DropdownMenuContent>
+          <DropdownMenuContent className="z-[99999]">
             <DropdownMenuLabel>Menu</DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuItem

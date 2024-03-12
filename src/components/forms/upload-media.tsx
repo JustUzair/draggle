@@ -111,7 +111,7 @@ const UploadMediaForm = ({ subaccountId }: Props) => {
                 </FormItem>
               )}
             />
-            <Button type="submit" className="mt-4">
+            <Button type="submit" className="mt-4 text-white">
               Upload Media
             </Button>
           </form>
